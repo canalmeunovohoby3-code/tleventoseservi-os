@@ -63,6 +63,7 @@
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
 
   <!-- Ícones (biblioteca reutilizável) -->
   <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false">
@@ -318,6 +319,46 @@
             <span>Fotografia e vídeo</span><i></i>
             <span>Equipes de eventos</span><i></i>
           </span>
+          <span class="marquee__group">
+            <span>Locução e apresentação</span><i></i>
+            <span>Carro de som</span><i></i>
+            <span>Inaugurações de lojas</span><i></i>
+            <span>Ações promocionais</span><i></i>
+            <span>DJ e entretenimento</span><i></i>
+            <span>Robôs e personagens</span><i></i>
+            <span>Fotografia e vídeo</span><i></i>
+            <span>Equipes de eventos</span><i></i>
+          </span>
+          <span class="marquee__group">
+            <span>Locução e apresentação</span><i></i>
+            <span>Carro de som</span><i></i>
+            <span>Inaugurações de lojas</span><i></i>
+            <span>Ações promocionais</span><i></i>
+            <span>DJ e entretenimento</span><i></i>
+            <span>Robôs e personagens</span><i></i>
+            <span>Fotografia e vídeo</span><i></i>
+            <span>Equipes de eventos</span><i></i>
+          </span>
+          <span class="marquee__group">
+            <span>Locução e apresentação</span><i></i>
+            <span>Carro de som</span><i></i>
+            <span>Inaugurações de lojas</span><i></i>
+            <span>Ações promocionais</span><i></i>
+            <span>DJ e entretenimento</span><i></i>
+            <span>Robôs e personagens</span><i></i>
+            <span>Fotografia e vídeo</span><i></i>
+            <span>Equipes de eventos</span><i></i>
+          </span>
+          <span class="marquee__group">
+            <span>Locução e apresentação</span><i></i>
+            <span>Carro de som</span><i></i>
+            <span>Inaugurações de lojas</span><i></i>
+            <span>Ações promocionais</span><i></i>
+            <span>DJ e entretenimento</span><i></i>
+            <span>Robôs e personagens</span><i></i>
+            <span>Fotografia e vídeo</span><i></i>
+            <span>Equipes de eventos</span><i></i>
+          </span>
         </div>
       </div>
     </section>
@@ -325,7 +366,7 @@
     <!-- SOBRE -->
     <section class="about section" id="sobre" aria-labelledby="sobre-titulo">
       <div class="container about__grid">
-        <div class="about__visual reveal">
+        <div class="about__visual reveal reveal--left">
           <div class="about__media-main">
             <figure class="media media--about-main">
               <img class="media__img" src="assets/images/sobre-principal.webp" alt="Locutor da TL Eventos e Serviços com microfone e uniforme da empresa durante ação em loja" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" onerror="this.remove()">
@@ -349,7 +390,7 @@
           </div>
         </div>
 
-        <div class="about__content reveal" style="--d:.1s">
+        <div class="about__content reveal reveal--right" style="--d:.1s">
           <p class="eyebrow">Sobre a TL Eventos</p>
           <h2 id="sobre-titulo">Transformamos eventos em <span class="text-blue-ink">experiências!</span></h2>
           <p class="about__lead">A TL Eventos e Serviços oferece soluções completas para ações promocionais, inaugurações de lojas, eventos corporativos e divulgações. Trabalhamos com profissionais especializados em diferentes áreas, proporcionando praticidade, organização e entretenimento para cada ocasião.</p>
@@ -938,7 +979,7 @@
     <section class="quote" id="orcamento" aria-labelledby="orcamento-titulo">
       <div class="quote__rings" aria-hidden="true"></div>
       <div class="container quote__grid">
-        <div class="quote__content reveal">
+        <div class="quote__content reveal reveal--left">
           <p class="eyebrow eyebrow--light">Solicite seu orçamento</p>
           <h2 id="orcamento-titulo">Vamos fazer seu próximo evento <span class="text-blue">acontecer?</span></h2>
           <p class="quote__subtitle">Conte com a TL Eventos e Serviços para transformar sua ideia em uma experiência marcante.</p>
@@ -967,7 +1008,7 @@
           </div>
         </div>
 
-        <div class="quote__form-wrap reveal" style="--d:.1s">
+        <div class="quote__form-wrap reveal reveal--right" style="--d:.1s">
           <form class="quote-form" id="form-orcamento" novalidate aria-labelledby="form-titulo">
             <h3 class="quote-form__title" id="form-titulo">Monte sua mensagem de orçamento</h3>
 
@@ -1060,7 +1101,7 @@
     <!-- CONTATO -->
     <section class="contact section" id="contato" aria-labelledby="contato-titulo">
       <div class="container contact__grid">
-        <div class="contact__intro reveal">
+        <div class="contact__intro reveal reveal--left">
           <p class="eyebrow">Fale com a gente</p>
           <h2 id="contato-titulo">Contato</h2>
           <p>Atendimento na região do Vale do Paraíba, com consulta de disponibilidade para outras regiões. Fale diretamente com o Thiago pelo WhatsApp, envie um e-mail ou monte seu orçamento pelo formulário.</p>
@@ -1118,7 +1159,7 @@
   <!-- RODAPÉ -->
   <footer class="site-footer">
     <div class="container site-footer__grid">
-      <div class="site-footer__brand">
+      <div class="site-footer__brand reveal reveal--left">
         <a href="#inicio" aria-label="TL Eventos e Serviços — voltar ao início">
           <img src="assets/logo-tl-rodape.png" alt="TL Eventos e Serviços" width="810" height="762" loading="lazy">
         </a>
@@ -1126,7 +1167,7 @@
         <p class="site-footer__region"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-map-pin"></use></svg>Atendimento no Vale do Paraíba e região</p>
       </div>
 
-      <nav class="site-footer__col" aria-label="Links do site">
+      <nav class="site-footer__col reveal" aria-label="Links do site" style="--d:.08s">
         <h3>Navegação</h3>
         <ul>
           <li><a href="#inicio">Início</a></li>
@@ -1138,7 +1179,7 @@
         </ul>
       </nav>
 
-      <nav class="site-footer__col" aria-label="Categorias de serviços">
+      <nav class="site-footer__col reveal" aria-label="Categorias de serviços" style="--d:.16s">
         <h3>Serviços</h3>
         <ul>
           <li><a href="#servico-locucao">Locução e Apresentação</a></li>
@@ -1150,7 +1191,7 @@
         </ul>
       </nav>
 
-      <div class="site-footer__col">
+      <div class="site-footer__col reveal" style="--d:.24s">
         <h3>Contato</h3>
         <ul class="site-footer__contact">
           <li>

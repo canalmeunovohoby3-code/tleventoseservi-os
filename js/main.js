@@ -7,7 +7,6 @@
   const WA_BASE = 'https://wa.me/5512982239490';
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Links de WhatsApp com mensagem pré-preenchida ---------- */
   $$('[data-wa-text]').forEach((link) => {
@@ -18,13 +17,41 @@
   const yearEl = $('#ano');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  /* ---------- Cabeçalho ao rolar ---------- */
+  /* ---------- Cabeçalho, barra de progresso e parallax do hero ---------- */
   const header = $('#topo');
-  if (header) {
-    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
+  const progressBar = $('#scroll-progress');
+  const heroEl = $('.hero');
+  const heroRings = $('.hero__rings');
+  const heroMedia = $('.media--hero');
+  let scrollTicking = false;
+
+  const updateScrollEffects = () => {
+    scrollTicking = false;
+    const y = window.scrollY || window.pageYOffset || 0;
+
+    if (header) header.classList.toggle('is-scrolled', y > 12);
+
+    if (progressBar) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
+    if (heroEl && y < heroEl.offsetHeight) {
+      if (heroRings) heroRings.style.transform = `translate3d(0, ${(y * 0.16).toFixed(1)}px, 0)`;
+      if (heroMedia) heroMedia.style.transform = `translate3d(0, ${(y * -0.05).toFixed(1)}px, 0)`;
+    }
+  };
+
+  const requestScrollEffects = () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(updateScrollEffects);
+  };
+
+  updateScrollEffects();
+  window.addEventListener('scroll', requestScrollEffects, { passive: true });
+  window.addEventListener('resize', requestScrollEffects);
 
   /* ---------- Menu mobile ---------- */
   const menuBtn = $('.nav-toggle');
@@ -109,7 +136,7 @@
 
   /* ---------- Revelação suave ao rolar ---------- */
   const revealEls = $$('.reveal');
-  if (!('IntersectionObserver' in window) || reduceMotion) {
+  if (!('IntersectionObserver' in window)) {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   } else {
     const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -118,7 +145,7 @@
         entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
 
     revealEls.forEach((el) => revealObserver.observe(el));
   }
@@ -263,10 +290,7 @@
 
       if (firstInvalid) {
         firstInvalid.focus({ preventScroll: true });
-        firstInvalid.scrollIntoView({
-          block: 'center',
-          behavior: reduceMotion ? 'auto' : 'smooth',
-        });
+        firstInvalid.scrollIntoView({ block: 'center', behavior: 'smooth' });
         return;
       }
 
@@ -300,10 +324,7 @@
       if (fallback) fallback.href = url;
       if (status) {
         status.hidden = false;
-        status.scrollIntoView({
-          block: 'nearest',
-          behavior: reduceMotion ? 'auto' : 'smooth',
-        });
+        status.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       }
 
       window.open(url, '_blank', 'noopener,noreferrer');

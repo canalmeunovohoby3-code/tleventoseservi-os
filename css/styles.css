@@ -666,9 +666,9 @@ p { text-wrap: pretty; }
 .marquee__track {
   display: flex;
   width: max-content;
-  animation: marquee 40s linear infinite;
+  animation: marquee 120s linear infinite;
+  will-change: transform;
 }
-.marquee:hover .marquee__track { animation-play-state: paused; }
 .marquee__group {
   display: flex;
   align-items: center;
@@ -692,7 +692,8 @@ p { text-wrap: pretty; }
   transform: rotate(45deg);
 }
 @keyframes marquee {
-  to { transform: translateX(-50%); }
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
 }
 
 /* =========================================================
@@ -1949,17 +1950,68 @@ a.contact-card:hover {
 }
 
 /* =========================================================
-   ANIMAÇÕES DE REVELAÇÃO
+   MOVIMENTO E ANIMAÇÕES
    ========================================================= */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  height: 3px;
+  pointer-events: none;
+}
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .12s linear;
+}
+
+.hero__rings,
+.media--hero { will-change: transform; }
+
 .js .reveal {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity .7s var(--ease), transform .7s var(--ease);
+  transform: translateY(30px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
   transition-delay: var(--d, 0s);
 }
+.js .reveal--left { transform: translate3d(-48px, 0, 0); }
+.js .reveal--right { transform: translate3d(48px, 0, 0); }
+.js .reveal--zoom { transform: translateY(24px) scale(.95); }
 .js .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+.js .terms__list li {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .55s var(--ease), transform .55s var(--ease);
+}
+.js .terms__list.is-visible li { opacity: 1; transform: none; }
+.js .terms__list li:nth-child(1) { transition-delay: .05s; }
+.js .terms__list li:nth-child(2) { transition-delay: .12s; }
+.js .terms__list li:nth-child(3) { transition-delay: .19s; }
+.js .terms__list li:nth-child(4) { transition-delay: .26s; }
+.js .terms__list li:nth-child(5) { transition-delay: .33s; }
+.js .terms__list li:nth-child(6) { transition-delay: .4s; }
+.js .terms__list li:nth-child(7) { transition-delay: .47s; }
+
+@keyframes artFloat {
+  from { transform: translateY(2px); }
+  to { transform: translateY(-4px); }
+}
+.service-art { animation: artFloat 5.4s ease-in-out infinite alternate; }
+.service-card:nth-child(3n+2) .service-art { animation-delay: -1.8s; }
+.service-card:nth-child(3n) .service-art { animation-delay: -3.6s; }
+
+@media (max-width: 760px) {
+  .js .reveal--left,
+  .js .reveal--right { transform: translateY(26px); }
 }
 
 /* =========================================================
@@ -2095,21 +2147,4 @@ a.contact-card:hover {
   .price-card { padding: 22px 20px; }
   .feature-card { padding: 22px 20px; }
   .quote-form { padding: 22px 18px; }
-}
-
-/* =========================================================
-   ACESSIBILIDADE / MOVIMENTO REDUZIDO
-   ========================================================= */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: .001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .001ms !important;
-  }
-  .js .reveal { opacity: 1; transform: none; }
-  .marquee__track { animation: none; }
-  .marquee { overflow-x: auto; scrollbar-width: none; }
-  .marquee::-webkit-scrollbar { display: none; }
-  .wa-float::before { animation: none; display: none; }
 }
