@@ -739,6 +739,7 @@ p { text-wrap: pretty; }
   aspect-ratio: 3 / 4;
   border-radius: 26px;
 }
+.media--about-main .media__img { transform: scale(1.14); }
 .media--about-secondary {
   position: absolute;
   right: 0;
