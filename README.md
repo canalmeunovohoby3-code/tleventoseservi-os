@@ -26,7 +26,7 @@ As fotografias do Hero e da seção Sobre já estão aplicadas e otimizadas em W
 
 | Arquivo em `assets/images/` | Onde aparece | Origem | Proporção | Dimensões |
 |---|---|---|---|---|
-| `hero-evento.webp` | Hero — foto principal | `fotohero.PNG` | 675:682 | 675 × 682 |
+| `hero-evento.webp` | Hero — foto principal | `fotohero2.jpeg` | 3:4 | 738 × 984 |
 | `sobre-principal.webp` | Sobre — card maior | `foto1.PNG` | 594:831 | 594 × 831 |
 | `sobre-secundaria.webp` | Sobre — card menor sobreposto | `foto2.PNG` | 543:672 | 543 × 672 |
 
