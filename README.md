@@ -56,6 +56,13 @@ O ícone de aba (`assets/favicon.svg`) pode ser substituído por uma versão ofi
 - A tabela de preços fica na seção `#pacotes`; as condições comerciais em `#condicoes`.
 - Contato oficial: Thiago · CNPJ 56.266.647/0001-14 · tleventos@gmail.com.
 
+## Redes sociais
+
+- Instagram: [@t_locucoes](https://www.instagram.com/t_locucoes?igsh=MWRrNWUxY3Vvc3Npaw==)
+- Facebook: [TL Eventos e Serviços](https://www.facebook.com/share/1HKjYpSiGh/)
+
+Os links aparecem na seção de Contato, no menu mobile e no rodapé (ícones), além de estarem declarados em `sameAs` no JSON-LD.
+
 ## Identidade visual e tipografia
 
 - Azul principal: `#34A2D6` (variáveis `--blue` e `--blue-deep` em `css/styles.css`).
