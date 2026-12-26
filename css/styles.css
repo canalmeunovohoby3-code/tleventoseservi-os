@@ -736,7 +736,7 @@ p { text-wrap: pretty; }
 .about__media-main { width: 83%; }
 .media--about-main {
   width: 100%;
-  aspect-ratio: 594 / 831;
+  aspect-ratio: 3 / 4;
   border-radius: 26px;
 }
 .media--about-secondary {

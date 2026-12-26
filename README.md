@@ -27,7 +27,7 @@ As fotografias do Hero e da seção Sobre já estão aplicadas e otimizadas em W
 | Arquivo em `assets/images/` | Onde aparece | Origem | Proporção | Dimensões |
 |---|---|---|---|---|
 | `hero-evento.webp` | Hero — foto principal | `fotohero5.png` | 2:3 | 820 × 1230 |
-| `sobre-principal.webp` | Sobre — card maior | `foto1.PNG` | 594:831 | 594 × 831 |
+| `sobre-principal.webp` | Sobre — card maior | `foto1.PNG` | 3:4 | 816 × 1088 |
 | `sobre-secundaria.webp` | Sobre — card menor sobreposto | `foto2.PNG` | 543:672 | 543 × 672 |
 
 Para substituir uma foto, salve o novo arquivo em `assets/images/` mantendo o mesmo nome (WebP ou JPG de mesma proporção, compressão 70–80%). Se a nova foto tiver outra proporção, ajuste o `aspect-ratio` correspondente em `css/styles.css` (`.media--hero`, `.media--about-main` ou `.media--about-secondary`) e revise o atributo `alt` no `index.html`.
